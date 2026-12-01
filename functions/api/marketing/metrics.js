@@ -1,4 +1,5 @@
-import { json, nowIso, igGraph, requireInternal, requireAdmin } from "../../lib/marketing.js";
+import { json, nowIso, igGraph, requireInternal } from "../../lib/marketing.js";
+import { requireAdmin } from "../../lib/admin.js";
 
 function countFrom(data, names) {
   for (const name of names) {
