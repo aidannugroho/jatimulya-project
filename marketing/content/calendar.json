@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "timezone": "Asia/Jakarta",
+  "note": "CTA langsung memakai wa.me melalui link di bio; caption Instagram tidak bisa diklik.",
+  "weeks": [
+    {
+      "week": 1,
+      "monday": "2026-12-07"
+    },
+    {
+      "week": 2,
+      "monday": "2026-12-14"
+    },
+    {
+      "week": 3,
+      "monday": "2026-12-21"
+    },
+    {
+      "week": 4,
+      "monday": "2026-12-28"
+    }
+  ],
+  "slots": [
+    {
+      "id": "w1-senin",
+      "week": 1,
+      "day": "Senin",
+      "date": "2026-12-07",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-lot",
+      "scheduled_at": "2026-12-07T02:00:00.000Z",
+      "media_key": "marketing/2026/w1-senin.mp4",
+      "props": {
+        "headline": "Hunian di Semarang",
+        "subline": "Akses mudah, pilihan unit jelas. Lihat detailnya.",
+        "cta": "Link di bio / DM",
+        "palette": "sand"
+      }
+    },
+    {
+      "id": "w1-rabu",
+      "week": 1,
+      "day": "Rabu",
+      "date": "2026-12-07",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-hook-reels",
+      "scheduled_at": "2026-12-09T08:00:00.000Z",
+      "media_key": "marketing/2026/w1-rabu.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Tren pekan ini, versi Jatimulya Residence.",
+        "cta": "Ikuti untuk ide berikutnya",
+        "palette": "clay"
+      }
+    },
+    {
+      "id": "w1-kamis",
+      "week": 1,
+      "day": "Kamis",
+      "date": "2026-12-07",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-kpr",
+      "scheduled_at": "2026-12-10T02:00:00.000Z",
+      "media_key": "marketing/2026/w1-kamis.mp4",
+      "props": {
+        "headline": "Simulasi KPR",
+        "subline": "Hitung cicilan sesuai budget bersama tim kami.",
+        "cta": "Klik link di bio / chat WA",
+        "palette": "green"
+      }
+    },
+    {
+      "id": "w1-jumat",
+      "week": 1,
+      "day": "Jumat",
+      "date": "2026-12-07",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-format-reels",
+      "scheduled_at": "2026-12-11T08:00:00.000Z",
+      "media_key": "marketing/2026/w1-jumat.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Format tren untuk cari rumah. Simpan untuk nanti.",
+        "cta": "Simpan & ikuti",
+        "palette": "night"
+      }
+    },
+    {
+      "id": "w1-sabtu",
+      "week": 1,
+      "day": "Sabtu",
+      "date": "2026-12-07",
+      "kind": "brand",
+      "format": "carousel",
+      "composition": "brand-carousel-units",
+      "scheduled_at": "2026-12-12T03:00:00.000Z",
+      "media_key": "marketing/2026/w1-sabtu.png",
+      "props": {
+        "headline": "Sebelum pilih rumah",
+        "subline": "Cek lokasi, tipe unit, dan lingkungan.",
+        "cta": "Geser & klik link di bio",
+        "palette": "green",
+        "slides": [
+          {
+            "headline": "3 hal sebelum pilih rumah",
+            "subline": "Geser untuk detail"
+          },
+          {
+            "headline": "1. Lokasi",
+            "subline": "Perhatikan akses dan sekitar."
+          },
+          {
+            "headline": "2. Tipe unit",
+            "subline": "Sesuaikan kebutuhan keluarga."
+          },
+          {
+            "headline": "3. Lingkungan",
+            "subline": "Nyaman untuk aktivitas harian."
+          },
+          {
+            "headline": "Siap lihat pilihannya?",
+            "subline": "Link di bio / DM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w2-senin",
+      "week": 2,
+      "day": "Senin",
+      "date": "2026-12-14",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-lot",
+      "scheduled_at": "2026-12-14T02:00:00.000Z",
+      "media_key": "marketing/2026/w2-senin.mp4",
+      "props": {
+        "headline": "Hunian di Semarang",
+        "subline": "Akses mudah, pilihan unit jelas. Lihat detailnya.",
+        "cta": "Link di bio / DM",
+        "palette": "sand"
+      }
+    },
+    {
+      "id": "w2-rabu",
+      "week": 2,
+      "day": "Rabu",
+      "date": "2026-12-14",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-hook-reels",
+      "scheduled_at": "2026-12-16T08:00:00.000Z",
+      "media_key": "marketing/2026/w2-rabu.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Tren pekan ini, versi Jatimulya Residence.",
+        "cta": "Ikuti untuk ide berikutnya",
+        "palette": "clay"
+      }
+    },
+    {
+      "id": "w2-kamis",
+      "week": 2,
+      "day": "Kamis",
+      "date": "2026-12-14",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-kpr",
+      "scheduled_at": "2026-12-17T02:00:00.000Z",
+      "media_key": "marketing/2026/w2-kamis.mp4",
+      "props": {
+        "headline": "Simulasi KPR",
+        "subline": "Hitung cicilan sesuai budget bersama tim kami.",
+        "cta": "Klik link di bio / chat WA",
+        "palette": "green"
+      }
+    },
+    {
+      "id": "w2-jumat",
+      "week": 2,
+      "day": "Jumat",
+      "date": "2026-12-14",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-format-reels",
+      "scheduled_at": "2026-12-18T08:00:00.000Z",
+      "media_key": "marketing/2026/w2-jumat.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Format tren untuk cari rumah. Simpan untuk nanti.",
+        "cta": "Simpan & ikuti",
+        "palette": "night"
+      }
+    },
+    {
+      "id": "w2-sabtu",
+      "week": 2,
+      "day": "Sabtu",
+      "date": "2026-12-14",
+      "kind": "brand",
+      "format": "carousel",
+      "composition": "brand-carousel-units",
+      "scheduled_at": "2026-12-19T03:00:00.000Z",
+      "media_key": "marketing/2026/w2-sabtu.png",
+      "props": {
+        "headline": "Sebelum pilih rumah",
+        "subline": "Cek lokasi, tipe unit, dan lingkungan.",
+        "cta": "Geser & klik link di bio",
+        "palette": "green",
+        "slides": [
+          {
+            "headline": "3 hal sebelum pilih rumah",
+            "subline": "Geser untuk detail"
+          },
+          {
+            "headline": "1. Lokasi",
+            "subline": "Perhatikan akses dan sekitar."
+          },
+          {
+            "headline": "2. Tipe unit",
+            "subline": "Sesuaikan kebutuhan keluarga."
+          },
+          {
+            "headline": "3. Lingkungan",
+            "subline": "Nyaman untuk aktivitas harian."
+          },
+          {
+            "headline": "Siap lihat pilihannya?",
+            "subline": "Link di bio / DM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w3-senin",
+      "week": 3,
+      "day": "Senin",
+      "date": "2026-12-21",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-lot",
+      "scheduled_at": "2026-12-21T02:00:00.000Z",
+      "media_key": "marketing/2026/w3-senin.mp4",
+      "props": {
+        "headline": "Hunian di Semarang",
+        "subline": "Akses mudah, pilihan unit jelas. Lihat detailnya.",
+        "cta": "Link di bio / DM",
+        "palette": "sand"
+      }
+    },
+    {
+      "id": "w3-rabu",
+      "week": 3,
+      "day": "Rabu",
+      "date": "2026-12-21",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-hook-reels",
+      "scheduled_at": "2026-12-23T08:00:00.000Z",
+      "media_key": "marketing/2026/w3-rabu.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Tren pekan ini, versi Jatimulya Residence.",
+        "cta": "Ikuti untuk ide berikutnya",
+        "palette": "clay"
+      }
+    },
+    {
+      "id": "w3-kamis",
+      "week": 3,
+      "day": "Kamis",
+      "date": "2026-12-21",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-kpr",
+      "scheduled_at": "2026-12-24T02:00:00.000Z",
+      "media_key": "marketing/2026/w3-kamis.mp4",
+      "props": {
+        "headline": "Simulasi KPR",
+        "subline": "Hitung cicilan sesuai budget bersama tim kami.",
+        "cta": "Klik link di bio / chat WA",
+        "palette": "green"
+      }
+    },
+    {
+      "id": "w3-jumat",
+      "week": 3,
+      "day": "Jumat",
+      "date": "2026-12-21",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-format-reels",
+      "scheduled_at": "2026-12-25T08:00:00.000Z",
+      "media_key": "marketing/2026/w3-jumat.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Format tren untuk cari rumah. Simpan untuk nanti.",
+        "cta": "Simpan & ikuti",
+        "palette": "night"
+      }
+    },
+    {
+      "id": "w3-sabtu",
+      "week": 3,
+      "day": "Sabtu",
+      "date": "2026-12-21",
+      "kind": "brand",
+      "format": "carousel",
+      "composition": "brand-carousel-units",
+      "scheduled_at": "2026-12-26T03:00:00.000Z",
+      "media_key": "marketing/2026/w3-sabtu.png",
+      "props": {
+        "headline": "Sebelum pilih rumah",
+        "subline": "Cek lokasi, tipe unit, dan lingkungan.",
+        "cta": "Geser & klik link di bio",
+        "palette": "green",
+        "slides": [
+          {
+            "headline": "3 hal sebelum pilih rumah",
+            "subline": "Geser untuk detail"
+          },
+          {
+            "headline": "1. Lokasi",
+            "subline": "Perhatikan akses dan sekitar."
+          },
+          {
+            "headline": "2. Tipe unit",
+            "subline": "Sesuaikan kebutuhan keluarga."
+          },
+          {
+            "headline": "3. Lingkungan",
+            "subline": "Nyaman untuk aktivitas harian."
+          },
+          {
+            "headline": "Siap lihat pilihannya?",
+            "subline": "Link di bio / DM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w4-senin",
+      "week": 4,
+      "day": "Senin",
+      "date": "2026-12-28",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-lot",
+      "scheduled_at": "2026-12-28T02:00:00.000Z",
+      "media_key": "marketing/2026/w4-senin.mp4",
+      "props": {
+        "headline": "Hunian di Semarang",
+        "subline": "Akses mudah, pilihan unit jelas. Lihat detailnya.",
+        "cta": "Link di bio / DM",
+        "palette": "sand"
+      }
+    },
+    {
+      "id": "w4-rabu",
+      "week": 4,
+      "day": "Rabu",
+      "date": "2026-12-28",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-hook-reels",
+      "scheduled_at": "2026-12-30T08:00:00.000Z",
+      "media_key": "marketing/2026/w4-rabu.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Tren pekan ini, versi Jatimulya Residence.",
+        "cta": "Ikuti untuk ide berikutnya",
+        "palette": "clay"
+      }
+    },
+    {
+      "id": "w4-kamis",
+      "week": 4,
+      "day": "Kamis",
+      "date": "2026-12-28",
+      "kind": "brand",
+      "format": "reels",
+      "composition": "brand-reels-kpr",
+      "scheduled_at": "2026-12-31T02:00:00.000Z",
+      "media_key": "marketing/2026/w4-kamis.mp4",
+      "props": {
+        "headline": "Simulasi KPR",
+        "subline": "Hitung cicilan sesuai budget bersama tim kami.",
+        "cta": "Klik link di bio / chat WA",
+        "palette": "green"
+      }
+    },
+    {
+      "id": "w4-jumat",
+      "week": 4,
+      "day": "Jumat",
+      "date": "2026-12-28",
+      "kind": "trend",
+      "format": "reels",
+      "composition": "trend-format-reels",
+      "scheduled_at": "2027-01-01T08:00:00.000Z",
+      "media_key": "marketing/2026/w4-jumat.mp4",
+      "props": {
+        "headline": "{trend_topic}",
+        "subline": "Format tren untuk cari rumah. Simpan untuk nanti.",
+        "cta": "Simpan & ikuti",
+        "palette": "night"
+      }
+    },
+    {
+      "id": "w4-sabtu",
+      "week": 4,
+      "day": "Sabtu",
+      "date": "2026-12-28",
+      "kind": "brand",
+      "format": "carousel",
+      "composition": "brand-carousel-units",
+      "scheduled_at": "2027-01-02T03:00:00.000Z",
+      "media_key": "marketing/2026/w4-sabtu.png",
+      "props": {
+        "headline": "Sebelum pilih rumah",
+        "subline": "Cek lokasi, tipe unit, dan lingkungan.",
+        "cta": "Geser & klik link di bio",
+        "palette": "green",
+        "slides": [
+          {
+            "headline": "3 hal sebelum pilih rumah",
+            "subline": "Geser untuk detail"
+          },
+          {
+            "headline": "1. Lokasi",
+            "subline": "Perhatikan akses dan sekitar."
+          },
+          {
+            "headline": "2. Tipe unit",
+            "subline": "Sesuaikan kebutuhan keluarga."
+          },
+          {
+            "headline": "3. Lingkungan",
+            "subline": "Nyaman untuk aktivitas harian."
+          },
+          {
+            "headline": "Siap lihat pilihannya?",
+            "subline": "Link di bio / DM"
+          }
+        ]
+      }
+    }
+  ]
+}

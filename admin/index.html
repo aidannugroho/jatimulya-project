@@ -44,6 +44,7 @@
           <button type="button" data-tab="intent" role="tab" aria-selected="false">Intent Pengunjung</button>
           <button type="button" data-tab="trafik" role="tab" aria-selected="false">Traffic Organik</button>
           <button type="button" data-tab="preset" role="tab" aria-selected="false">Preset Filter</button>
+          <button type="button" data-tab="kalender" role="tab" aria-selected="false">Kalender Konten</button>
         </div>
       </div>
 
@@ -287,6 +288,63 @@
           <p class="jr-muted">Preset disimpan di KV dan dapat dipakai ulang pada panel Intent Pengunjung.</p>
           <div id="preset-list" class="jr-chip-list"></div>
           <div id="preset-status" class="jr-status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="jr-panel" id="panel-kalender" data-panel="kalender" hidden>
+        <div class="jr-card">
+          <h2>Kalender Konten Instagram</h2>
+          <p class="jr-muted">5 slot per minggu: 2 tren (hook + format) dan 3 konten Jatimulya. Draft &rarr; approve &rarr; publish otomatis.</p>
+          <div class="jr-row tight">
+            <div>
+              <label class="jr-label" for="mk-week">Minggu</label>
+              <select class="jr-input" id="mk-week">
+                <option value="1">1 — 7–12 Des 2026</option>
+                <option value="2">2 — 14–19 Des 2026</option>
+                <option value="3">3 — 21–26 Des 2026</option>
+                <option value="4">4 — 28 Des 2026–2 Jan 2027</option>
+              </select>
+            </div>
+            <div class="jr-actions" style="margin-top:0;align-self:end">
+              <button class="jr-btn" id="mk-load" type="button">Muat kalender</button>
+              <button class="jr-btn secondary" id="mk-sync-metrics" type="button">Sinkron metrik</button>
+            </div>
+          </div>
+          <div id="mk-status" class="jr-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="jr-card">
+          <h3>Trend Radar</h3>
+          <p class="jr-muted">Pilih tepat satu topik untuk slot hook (Rabu) dan satu untuk slot format (Jumat).</p>
+          <div id="mk-topics" class="jr-marketing-grid"></div>
+          <div class="jr-actions">
+            <button class="jr-btn" id="mk-save-topics" type="button">Simpan 2 tren</button>
+            <button class="jr-btn secondary" id="mk-apply-topics" type="button">Terapkan ke caption</button>
+          </div>
+          <div id="mk-topic-status" class="jr-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="jr-card">
+          <h3>Jadwal Posting</h3>
+          <div class="jr-table-wrap">
+            <table class="jr-table">
+              <thead>
+                <tr><th>Waktu (WIB)</th><th>Hari</th><th>Jenis</th><th>Status</th><th>Caption</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="mk-post-rows"></tbody>
+            </table>
+          </div>
+          <div class="jr-note">Publish otomatis hanya berjalan untuk status <strong>approved</strong> yang sudah punya media. Metrik diambil dari Instagram Graph API setelah konten live.</div>
+        </div>
+
+        <div class="jr-card">
+          <h3>Engagement Terakhir</h3>
+          <div class="jr-table-wrap">
+            <table class="jr-table">
+              <thead><tr><th>Slot</th><th>Tanggal metrik</th><th>Reach</th><th>Likes</th><th>Komentar</th><th>Save</th><th>Share</th></tr></thead>
+              <tbody id="mk-metric-rows"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>

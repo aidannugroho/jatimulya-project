@@ -1,0 +1,108 @@
+name: Marketing organik Jatimulya
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # Senin 07.00 WIB — kumpulkan tren
+    - cron: '0 1 * * *'   # 08.00 WIB — render & upload media
+    - cron: '*/30 * * * *' # publish yang sudah di-approve
+    - cron: '0 3 * * *'   # 10.00 WIB — sinkron metrik
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Job yang dijalankan manual'
+        required: true
+        default: render
+        type: choice
+        options:
+          - trend
+          - render
+          - dispatch
+          - metrics
+          - all
+
+permissions:
+  contents: read
+
+env:
+  MARKETING_API_BASE: ${{ secrets.MARKETING_API_BASE }}
+  MARKETING_DISPATCH_SECRET: ${{ secrets.MARKETING_DISPATCH_SECRET }}
+
+jobs:
+  trend:
+    name: Trend Radar
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.task == 'trend' || inputs.task == 'all')) ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 0 * * 1')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Kumpulkan kandidat tren
+        run: node marketing/trends/collect.mjs
+
+  render:
+    name: Render & upload media
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.task == 'render' || inputs.task == 'all')) ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 1 * * *')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instal dependensi Remotion
+        run: npm install --prefix marketing/remotion --no-audit --no-fund
+      - name: Render video & slide
+        run: node marketing/remotion/render.mjs
+      - name: Upload ke R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node -e "const m=require('./marketing/remotion/out/manifest.json'); for(const s of m) for(const u of s.upload) console.log(u.key+'\t'+u.file)" > /tmp/jr-uploads.tsv
+          while IFS=$'\t' read -r key file; do
+            npx --yes wrangler@latest r2 object put "jr-marketing-assets/${key}" --file "${file}"
+          done < /tmp/jr-uploads.tsv
+      - name: Lampirkan media ke kalender
+        run: |
+          set -euo pipefail
+          node -e "const m=require('./marketing/remotion/out/manifest.json'); for(const s of m) console.log(s.id+'\t'+s.media_key)" > /tmp/jr-attach.tsv
+          while IFS=$'\t' read -r id media_key; do
+            curl -fsS -X POST "${MARKETING_API_BASE}/api/marketing/posts" \
+              -H 'content-type: application/json' \
+              -H "x-marketing-secret: ${MARKETING_DISPATCH_SECRET}" \
+              -d "{\"action\":\"attach_media\",\"id\":\"${id}\",\"media_key\":\"${media_key}\"}" > /dev/null
+            echo "Media terlampir: ${id}"
+          done < /tmp/jr-attach.tsv
+
+  dispatch:
+    name: Publish approved posts
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.task == 'dispatch' || inputs.task == 'all')) ||
+      (github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Panggil dispatcher
+        run: |
+          curl -fsS -X POST "${MARKETING_API_BASE}/api/marketing/dispatch" \
+            -H "x-marketing-secret: ${MARKETING_DISPATCH_SECRET}"
+
+  metrics:
+    name: Sinkron metrik IG
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.task == 'metrics' || inputs.task == 'all')) ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 3 * * *')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron insights
+        run: |
+          curl -fsS -X POST "${MARKETING_API_BASE}/api/marketing/metrics" \
+            -H 'content-type: application/json' \
+            -H "x-marketing-secret: ${MARKETING_DISPATCH_SECRET}" \
+            -d '{}'

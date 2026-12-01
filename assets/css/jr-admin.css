@@ -223,6 +223,16 @@ table.jr-table { width: 100%; border-collapse: collapse; font-size: 14px; min-wi
 .jr-chart-summary strong { display: block; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
 .jr-chart-summary span { font-size: 12px; color: var(--jr-muted); }
 
+.jr-marketing-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+.jr-topic { border: 1px solid var(--jr-line); border-radius: 6px; background: #fffdfa; padding: 12px 14px; }
+.jr-topic.selected { border-color: var(--jr-accent); background: #fdf4ec; }
+.jr-topic h4 { font-family: Georgia, serif; font-weight: 400; margin: 0 0 6px; font-size: 17px; }
+.jr-topic .jr-muted { font-size: 12px; }
+.jr-topic-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.jr-badge.draft { background: #eee7dd; color: var(--jr-muted); }
+.jr-badge.approved { background: #e5f2ea; color: var(--jr-ok); }
+.jr-badge.failed { background: #f8e5e5; color: var(--jr-danger); }
+
 @media (max-width: 782px) {
   .jr-admin-main { padding: 18px 14px 48px; }
   .jr-chart-head .jr-row, .jr-chart-action { width: 100%; }

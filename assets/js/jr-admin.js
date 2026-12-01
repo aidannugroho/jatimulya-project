@@ -61,6 +61,7 @@
     loadInsight();
     loadLeads();
     loadPresets();
+    loadMarketing();
   }
 
   if ($("jr-login-form")) {
@@ -109,6 +110,7 @@
       document.querySelectorAll(".jr-panel[data-panel]").forEach(function (panel) {
         panel.hidden = panel.dataset.panel !== button.dataset.tab;
       });
+      if (button.dataset.tab === "kalender") loadMarketing();
     });
   });
 
@@ -507,6 +509,189 @@
       });
       document.querySelector('.jr-tabs button[data-tab="intent"]').click();
       status($("ga-status"), "Preset \"" + preset.name + "\" dimuat. Klik Jalankan laporan.", "ok");
+    });
+  }
+
+  /* ---------- kalender konten marketing ---------- */
+
+  var mkSelection = { trend_1: null, trend_2: null };
+  var mkTopicsCache = [];
+  var mkLoadedWeek = 0;
+
+  function mkWeek() { return Number($("mk-week") ? $("mk-week").value : 1) || 1; }
+
+  function mkDate(iso) {
+    if (!iso) return "-";
+    var d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return esc(iso);
+    return esc(d.toLocaleString("id-ID", {
+      timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+    }));
+  }
+
+  function renderMkTopics(topics) {
+    var holder = $("mk-topics");
+    if (!holder) return;
+    mkTopicsCache = topics || [];
+    var candidates = mkTopicsCache.filter(function (t) { return t.status !== "rejected"; });
+    if (!candidates.length) {
+      holder.innerHTML = '<p class="jr-muted">Belum ada topik tren. Collector berjalan Senin pagi.</p>';
+      return;
+    }
+    var approved = {};
+    mkTopicsCache.forEach(function (t) {
+      if (t.status === "approved") approved[t.slot] = t.id;
+    });
+    mkSelection.trend_1 = mkSelection.trend_1 || approved.trend_1 || null;
+    mkSelection.trend_2 = mkSelection.trend_2 || approved.trend_2 || null;
+    holder.innerHTML = candidates.map(function (t) {
+      var selected = mkSelection.trend_1 === t.id || mkSelection.trend_2 === t.id;
+      var slotLabel = mkSelection.trend_1 === t.id ? "Hook dipilih" : mkSelection.trend_2 === t.id ? "Format dipilih" : "";
+      return '<article class="jr-topic' + (selected ? ' selected' : '') + '">' +
+        "<h4>" + esc(t.topic) + "</h4>" +
+        '<div class="jr-muted">' + esc(t.source || "trend_radar") + " · skor " + esc(Math.round(Number(t.score || 0) * 100) / 100) +
+        (t.status === "approved" ? " · disetujui" : "") + "</div>" +
+        (slotLabel ? '<div class="jr-muted"><strong>' + slotLabel + "</strong></div>" : "") +
+        '<div class="jr-topic-buttons">' +
+          '<button type="button" class="jr-btn secondary small" data-mk-slot="trend_1" data-mk-id="' + esc(t.id) + '">Pilih hook</button>' +
+          '<button type="button" class="jr-btn secondary small" data-mk-slot="trend_2" data-mk-id="' + esc(t.id) + '">Pilih format</button>' +
+        "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  function renderMkPosts(posts) {
+    var body = $("mk-post-rows");
+    if (!body) return;
+    body.innerHTML = (posts || []).length ? posts.map(function (p) {
+      var actions = p.status === "published"
+        ? '<span class="jr-muted">Live</span>'
+        : '<button type="button" class="jr-btn small" data-mk-post="' + esc(p.slot_id) + '" data-mk-action="approve">Approve</button> ' +
+          '<button type="button" class="jr-btn secondary small" data-mk-post="' + esc(p.slot_id) + '" data-mk-action="reject">Draft</button>';
+      return "<tr>" +
+        "<td>" + mkDate(p.scheduled_at) + "</td>" +
+        "<td>" + esc(p.day) + "</td>" +
+        "<td>" + esc(p.kind) + " / " + esc(p.format) + "</td>" +
+        '<td><span class="jr-badge ' + esc(p.status) + '">' + esc(p.status) + "</span></td>" +
+        "<td>" + esc(p.caption) + (p.media_key ? "" : ' <em class="jr-muted">(media belum ada)</em>') + "</td>" +
+        "<td>" + actions + (p.last_error ? '<div class="jr-muted">' + esc(p.last_error) + "</div>" : "") + "</td>" +
+      "</tr>";
+    }).join("") : '<tr><td colspan="6" class="jr-muted">Kalender minggu ini belum tersedia.</td></tr>';
+  }
+
+  function renderMkMetrics(metrics) {
+    var body = $("mk-metric-rows");
+    if (!body) return;
+    var rows = (metrics || []).filter(function (m) { return m.metric_date; });
+    body.innerHTML = rows.length ? rows.map(function (m) {
+      return "<tr>" +
+        "<td>" + esc(m.slot_id) + "</td><td>" + esc(m.metric_date) + "</td>" +
+        "<td>" + esc(m.reach) + "</td><td>" + esc(m.likes) + "</td>" +
+        "<td>" + esc(m.comments) + "</td><td>" + esc(m.saves) + "</td><td>" + esc(m.shares) + "</td>" +
+      "</tr>";
+    }).join("") : '<tr><td colspan="7" class="jr-muted">Belum ada metrik. Klik Sinkron metrik setelah konten live.</td></tr>';
+  }
+
+  async function loadMarketing() {
+    if (!$("mk-week")) return;
+    status($("mk-status"), "Memuat kalender…");
+    var week = mkWeek();
+    if (mkLoadedWeek !== week) {
+      mkSelection = { trend_1: null, trend_2: null };
+      mkLoadedWeek = week;
+    }
+    try {
+      var [posts, trends, metrics] = await Promise.all([
+        api("/api/marketing/posts?week=" + week),
+        api("/api/marketing/trends?week=" + week),
+        api("/api/marketing/metrics?week=" + week),
+      ]);
+      if (!posts.ok || !trends.ok || !metrics.ok) {
+        throw new Error(posts.error || trends.error || metrics.error || "Gagal memuat kalender");
+      }
+      renderMkTopics(trends.topics);
+      renderMkPosts(posts.posts);
+      renderMkMetrics(metrics.metrics);
+      status($("mk-status"), (posts.posts || []).length + " slot dan " + (trends.topics || []).length + " kandidat tren dimuat.", "ok");
+    } catch (error) {
+      status($("mk-status"), error.message, "err");
+    }
+  }
+
+  if ($("mk-load")) $("mk-load").addEventListener("click", loadMarketing);
+
+  if ($("mk-topics")) {
+    $("mk-topics").addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-mk-slot]");
+      if (!button) return;
+      var slot = button.dataset.mkSlot;
+      var other = slot === "trend_1" ? "trend_2" : "trend_1";
+      if (mkSelection[other] === button.dataset.mkId) mkSelection[other] = null;
+      mkSelection[slot] = mkSelection[slot] === button.dataset.mkId ? null : button.dataset.mkId;
+      renderMkTopics(mkTopicsCache);
+      status($("mk-topic-status"), "Pilihan: hook " + (mkSelection.trend_1 || "-") + ", format " + (mkSelection.trend_2 || "-") + ".");
+    });
+  }
+
+  if ($("mk-save-topics")) {
+    $("mk-save-topics").addEventListener("click", async function () {
+      if (!mkSelection.trend_1 || !mkSelection.trend_2) {
+        status($("mk-topic-status"), "Pilih satu hook dan satu format.", "err");
+        return;
+      }
+      var data = await api("/api/marketing/trends", {
+        method: "POST",
+        headers: { "content-type": "application/json", "accept": "application/json" },
+        body: JSON.stringify({
+          action: "approve",
+          week: mkWeek(),
+          items: [
+            { id: mkSelection.trend_1, slot: "trend_1", angle: "hook" },
+            { id: mkSelection.trend_2, slot: "trend_2", angle: "format" },
+          ],
+        }),
+      });
+      status($("mk-topic-status"), data.ok ? "2 tren disetujui." : (data.error || "Gagal menyimpan."), data.ok ? "ok" : "err");
+      loadMarketing();
+    });
+  }
+
+  if ($("mk-apply-topics")) {
+    $("mk-apply-topics").addEventListener("click", async function () {
+      var data = await api("/api/marketing/posts", {
+        method: "POST",
+        headers: { "content-type": "application/json", "accept": "application/json" },
+        body: JSON.stringify({ action: "apply_trends", week: mkWeek() }),
+      });
+      status($("mk-topic-status"), data.ok ? "Topik diterapkan ke caption tren." : (data.error || "Gagal menerapkan."), data.ok ? "ok" : "err");
+      loadMarketing();
+    });
+  }
+
+  if ($("mk-post-rows")) {
+    $("mk-post-rows").addEventListener("click", async function (event) {
+      var button = event.target.closest("button[data-mk-post]");
+      if (!button) return;
+      var data = await api("/api/marketing/posts", {
+        method: "POST",
+        headers: { "content-type": "application/json", "accept": "application/json" },
+        body: JSON.stringify({ action: button.dataset.mkAction, id: button.dataset.mkPost }),
+      });
+      status($("mk-status"), data.ok ? "Status postingan diperbarui." : (data.error || "Gagal memperbarui."), data.ok ? "ok" : "err");
+      loadMarketing();
+    });
+  }
+
+  if ($("mk-sync-metrics")) {
+    $("mk-sync-metrics").addEventListener("click", async function () {
+      status($("mk-status"), "Menyinkron metrik…");
+      var data = await api("/api/marketing/metrics", {
+        method: "POST",
+        headers: { "content-type": "application/json", "accept": "application/json" },
+        body: JSON.stringify({ week: mkWeek() }),
+      });
+      status($("mk-status"), data.ok ? data.synced + " metrik tersinkron, " + data.skipped + " dilewati." : (data.error || "Gagal sinkron."), data.ok ? "ok" : "err");
+      loadMarketing();
     });
   }
 

@@ -1,0 +1,8 @@
+node_modules/
+.remotion/
+marketing/remotion/out/
+marketing/audio/out/
+.env
+.env.*
+*.log
+.DS_Store

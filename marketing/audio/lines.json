@@ -1,0 +1,13 @@
+{
+  "note": "Voiceover opsional. Teks harus faktual dan tidak memakai testimoni buatan.",
+  "items": [
+    {
+      "slot_id": "w1-senin",
+      "text": "MENCARI hunian di Semarang. Lihat pilihan unit di Jatimulya Residence. Detail ada di link bio."
+    },
+    {
+      "slot_id": "w1-kamis",
+      "text": "Simulasi KPR bisa terasa rumit. Tim Jatimulya Residence siap membantu menghitung sesuai budget Anda."
+    }
+  ]
+}
