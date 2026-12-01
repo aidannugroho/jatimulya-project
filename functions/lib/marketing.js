@@ -90,8 +90,8 @@ export function assertDispatchSecret(env, request) {
 }
 
 export async function requireInternal(env, request) {
-  const guard = await requireAdmin(env, request);
-  if (!guard.response) return guard;
   if (isDispatchRequest(env, request)) return { session: null };
-  return { response: json({ ok: false, error: "Sesi berakhir. Silakan login ulang." }, 401) };
+  const guard = await requireAdmin(env, request);
+  if (guard.response) return guard;
+  return { session: guard.session };
 }
