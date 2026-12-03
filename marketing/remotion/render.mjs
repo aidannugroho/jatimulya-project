@@ -27,7 +27,12 @@ async function fetchSlots() {
     if (!data.ok || !Array.isArray(data.slots) || !data.slots.length) throw new Error("Render props kosong");
     return data.slots.map((slot) => {
       const local = calendar.slots.find((item) => item.id === slot.slot_id) || {};
-      return { ...local, ...slot, props: slot.props || local.props || {} };
+      return {
+        ...local,
+        ...slot,
+        media_key: slot.media_key || local.media_key,
+        props: slot.props || local.props || {},
+      };
     });
   } catch (error) {
     console.warn(`Gagal mengambil props dari API, pakai calendar.json: ${error.message}`);
