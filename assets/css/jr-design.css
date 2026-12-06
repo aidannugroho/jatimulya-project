@@ -1,0 +1,614 @@
+/* ============================================================
+   Jatimulya Residence — Fase A design overrides
+   Palette: Terakota #A64B2A · Hijau Hutan #1F4D3A · Krem #FAF7F2
+   Loaded last so it wins over theme/builder styles.
+   ============================================================ */
+
+/* ---------- 1. Tipografi ----------
+   Semua h1 mengikuti ukuran halaman Tentang Kami: 56px desktop,
+   30px tablet/mobile, dan selalu rata tengah. */
+h1,
+.entry-content :where(h1),
+h1.jr-h2 {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (min-width: 922px) {
+  h1,
+  .entry-content :where(h1),
+  h1.jr-h2 {
+    font-size: 56px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 921px) {
+  h1,
+  .entry-content :where(h1),
+  h1.jr-h2 {
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+body {
+  font-size: 17px !important;
+  line-height: 1.75 !important;
+}
+
+@media (min-width: 922px) {
+  .main-header-menu > li > a {
+    font-size: 17px !important;
+  }
+}
+
+/* Astra menyuntik filter SVG biru pada logo header. Matikan filter itu
+   supaya warna asli aset (#1F4D3A, sama dengan footer) tetap tampil. */
+.custom-logo,
+header .custom-logo-link img {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* ---------- 2. Container 80% & ritme section ---------- */
+:root {
+  --jr-main-width: 80%;
+  --jr-section-space: 112px;
+}
+
+.site-content > .ast-container,
+.jr-container,
+.site-primary-footer-wrap .ast-builder-grid-row-container-inner,
+.site-below-footer-wrap .ast-builder-grid-row-container-inner {
+  width: var(--jr-main-width) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.ast-container .jr-container {
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-primary-footer-wrap .ast-builder-grid-row,
+.site-below-footer-wrap .ast-builder-grid-row,
+.site-primary-footer-wrap .ast-builder-footer-grid-columns,
+.site-below-footer-wrap .ast-builder-footer-grid-columns {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.entry-content > .wp-block-spectra-container,
+.entry-content > .wp-block-spectra-container:not(:first-child) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-top: var(--jr-section-space) !important;
+  padding-bottom: var(--jr-section-space) !important;
+}
+
+.entry-content > .jr-kontak-head,
+.entry-content > .jr-section-head {
+  padding-top: var(--jr-section-space) !important;
+  padding-bottom: 0 !important;
+}
+
+/* Kontak & Pilih Rumah Anda memakai latar krem yang sama dengan
+   Tentang Kami. Semua section mengikuti ritme 112px desktop / 72px mobile. */
+body.page-id-76 .site-content,
+body.page-id-76 .entry-content,
+body.page-id-76 .jr-kontak-section {
+  background-color: #faf7f2 !important;
+}
+
+.jr-section,
+.jr-section + .jr-section,
+body.page-id-76 .jr-kontak-section {
+  padding-top: var(--jr-section-space) !important;
+  padding-bottom: var(--jr-section-space) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.jr-kalkulator,
+.jr-unit-picker,
+.jr-survei {
+  width: var(--jr-main-width) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: var(--jr-section-space) !important;
+  margin-bottom: 0 !important;
+}
+
+.jr-kalkulator .jr-container,
+.jr-unit-picker .jr-container,
+.jr-survei .jr-container {
+  width: 100% !important;
+}
+
+.jr-survei {
+  margin-bottom: var(--jr-section-space) !important;
+}
+
+@media (max-width: 782px) {
+  :root {
+    --jr-section-space: 72px;
+  }
+}
+
+/* ---------- 3. Tombol: solid terakota ---------- */
+.wp-block-spectra-button,
+.wp-block-spectra-button a,
+.wp-block-button__link {
+  background-color: #a64b2a !important;
+  border-color: #a64b2a !important;
+  color: #ffffff !important;
+}
+
+.wp-block-spectra-button a:hover,
+.wp-block-button__link:hover {
+  background-color: #7e3519 !important;
+  border-color: #7e3519 !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 4. Kartu layanan: putih solid + border tipis ---------- */
+.jr-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e8e0d4 !important;
+  box-shadow: 2px 2px 12px rgba(46, 42, 38, 0.06) !important;
+}
+
+.jr-card::before {
+  background-color: #ffffff !important;
+}
+
+/* ---------- 5. Grid kartu responsif ----------
+   Fix: kartu sempit 123px di 481-782px (teks 1 kata/baris)
+   dan grid Layanan 3+1 yang tidak seimbang. */
+.jr-cards-2x2 {
+  flex-wrap: wrap !important;
+}
+
+.jr-cards-2x2 > .jr-card {
+  width: calc(50% - 15px) !important;
+}
+
+/* Tinggi & padding kartu layanan dibuat seragam di desktop.
+   Kartu pertama semula horizontal sehingga lebih tinggi dari dua lainnya. */
+@media (min-width: 922px) {
+  .jr-cards {
+    align-items: stretch !important;
+    gap: 30px !important;
+  }
+
+  .jr-cards > .jr-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    padding: 44px 38px !important;
+  }
+}
+
+@media (max-width: 921px) {
+  .jr-cards {
+    flex-wrap: wrap !important;
+    row-gap: 24px !important;
+  }
+
+  .jr-cards > .jr-card {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 544px) {
+  .jr-cards > .jr-card {
+    padding: 40px 28px !important;
+  }
+}
+
+/* ---------- 6. Footer hijau hutan (teks krem) ----------
+   Footer selalu penuh lebar body, tidak mengikuti container 80%. */
+.site-footer,
+.site-footer .site-primary-footer-wrap,
+.site-footer .site-below-footer-wrap {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.site-primary-footer-wrap,
+.site-primary-footer-wrap
+  :is(h2, h3, p, li, a, span, .widget-title, .wp-block-heading):not(.wp-social-link):not(.wp-block-social-link-anchor) {
+  color: #faf7f2 !important;
+}
+
+.site-primary-footer-wrap a:hover:not(.wp-block-social-link-anchor) {
+  color: #b8893b !important;
+}
+
+.site-primary-footer-wrap .widget-title {
+  border-bottom-color: rgba(250, 247, 242, 0.35) !important;
+}
+
+/* ---------- 7. Sembunyikan search header ----------
+   Search WordPress tidak berfungsi di site statis
+   (selalu mengarah ke homepage). Disembunyikan dulu. */
+.ast-header-search {
+  display: none !important;
+}
+
+/* ---------- 8. Container konten kustom ----------
+   Dipakai section Fase B/C yang dipasang di luar .ast-container. */
+.jr-container {
+  width: var(--jr-main-width);
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- 9. Tipografi section kustom ---------- */
+.jr-h2 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 42px !important;
+  line-height: 1.25;
+  color: #2e2a26 !important;
+  margin: 0 0 10px 0 !important;
+}
+
+@media (max-width: 921px) {
+  .jr-h2 {
+    font-size: 30px !important;
+  }
+}
+
+/* ---------- 10. Ruang untuk sticky CTA di mobile ---------- */
+@media (max-width: 782px) {
+  .site-footer {
+    padding-bottom: 68px;
+  }
+}
+
+/* ---------- 11. Kesimetrisan & keterbacaan section kustom ----------
+   Semua judul + lead section rata tengah, lebar baca dibatasi,
+   dan angka rupiah memakai tabular-nums agar kolom sejajar. */
+.jr-section .jr-h2,
+.jr-section .jr-lead,
+.jr-section-head .jr-h2,
+.jr-section-head .jr-lead,
+.jr-kalkulator .jr-h2,
+.jr-kalkulator .jr-lead,
+.jr-unit-picker .jr-h2,
+.jr-survei .jr-h2,
+.jr-survei .jr-lead {
+  text-align: center;
+}
+
+.jr-section .jr-lead,
+.jr-section-head .jr-lead,
+.jr-kalkulator .jr-lead,
+.jr-survei .jr-lead {
+  max-width: 68ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Catatan kecil dan judul tabel ikut rata tengah. */
+.jr-compare-note,
+.jr-unit-note {
+  text-align: center;
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.jr-kalk-control span,
+.jr-result-item .value,
+.jr-unit-price,
+.jr-table td {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Subjudul hero: batasi panjang baris, tetap rata tengah. */
+.entry-content p[data-spectra-id='spectra-desc-6b316809'] {
+  max-width: 60ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  font-size: 18px !important;
+  line-height: 1.75 !important;
+}
+
+/* ---------- 12. Search header ----------
+   Pencarian statis (tanpa server): daftar halaman + section populer,
+   disaring di browser oleh assets/js/jr-search.js. */
+.jr-search-wrap {
+  margin-left: 20px;
+}
+
+.jr-search {
+  position: relative;
+}
+
+.jr-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.jr-search-input {
+  width: 210px;
+  height: 42px;
+  box-sizing: border-box;
+  padding: 0 44px 0 16px;
+  border: 1px solid #e8e0d4;
+  border-radius: 999px;
+  background: #fff;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  color: #2e2a26;
+}
+
+.jr-search-input::placeholder {
+  color: #7a7268;
+  opacity: 1;
+}
+
+.jr-search-input:focus {
+  outline: none;
+  border-color: #a64b2a;
+  box-shadow: 0 0 0 3px rgba(166, 75, 42, 0.16);
+}
+
+.jr-search-input:focus-visible {
+  outline: 2px solid #a64b2a;
+  outline-offset: 2px;
+}
+
+.jr-search-submit {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #a64b2a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.jr-search-submit:hover {
+  background: #7e3519;
+}
+
+.jr-search-submit:focus-visible {
+  outline: 2px solid #7e3519;
+  outline-offset: 2px;
+}
+
+.jr-search-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e8e0d4;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(46, 42, 38, 0.18);
+}
+
+.jr-search-panel[hidden] {
+  display: none;
+}
+
+.jr-search-status {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+.jr-search-status:empty {
+  display: none;
+}
+
+.jr-search-list {
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.jr-search-list a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #2e2a26;
+  text-decoration: none;
+}
+
+.jr-search-list a:hover,
+.jr-search-list a.is-active {
+  background: #faf3ec;
+  color: #7e3519;
+}
+
+.jr-search-list a:focus-visible {
+  outline: 2px solid #a64b2a;
+  outline-offset: -2px;
+}
+
+.jr-search-item-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.jr-search-item-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+@media (min-width: 922px) and (max-width: 1100px) {
+  .jr-search-wrap {
+    margin-left: 12px;
+  }
+
+  .jr-search-input {
+    width: 150px;
+  }
+}
+
+.jr-search-wrap-mobile {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 16px 20px 6px;
+  box-sizing: border-box;
+}
+
+.jr-search-wrap-mobile .jr-search,
+.jr-search-wrap-mobile .jr-search-form {
+  width: 100%;
+}
+
+.jr-search-wrap-mobile .jr-search-input {
+  width: 100%;
+}
+
+.jr-search-wrap-mobile .jr-search-panel {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 8px;
+  box-shadow: none;
+}
+
+/* ---------- 13. Tentang Kami: blok "Kenapa memilih" sejajar konten ----------
+   Root alignfull Astra melebar 113px ke kiri-kanan dari kolom teks. */
+body.page-id-72 [data-spectra-id='128a2ebc'] {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (min-width: 922px) {
+  body.page-id-72 [data-spectra-id='spectra-mjihmq3z-0847u6'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 48px !important;
+  }
+}
+/* ---------- 14. Halaman Layanan: konten simetris dengan margin ----------
+   Tidak memenuhi lebar window sepenuhnya; dibatasi max-width dan
+   dikasih margin kiri-kanan agar blok 4 layanan rata dan simetris. */
+body.page-id-74 .site-content > .ast-container {
+  width: var(--jr-main-width) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+body.page-id-74 .entry-content > .wp-block-spectra-container {
+  width: auto !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.page-id-74
+  .entry-content
+  .wp-block-spectra-container.is-layout-constrained
+  > :where(:not(.alignleft):not(.alignright):not(.alignfull)),
+body.page-id-74
+  .entry-content
+  [class*='wp-container-spectra-container-is-layout-']
+  > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Baris 4 kartu diberi inset dari tepi kontainer induk supaya tidak
+   menempel ke sisi blok oranye; tetap simetris kiri-kanan.
+   Inset mengikuti lebar layar: 20px di ponsel, maksimal 60px di desktop. */
+body.page-id-74 .entry-content .jr-cards.jr-cards-2x2 {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(20px, 4vw, 60px) !important;
+  padding-right: clamp(20px, 4vw, 60px) !important;
+}
+
+/* Tombol reconsent SureCookie di footer. */
+.jr-cookie-footer {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.jr-cookie-preferences {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #a64b2a;
+  border-radius: 999px;
+  background: transparent;
+  color: #a64b2a;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.jr-cookie-preferences:hover {
+  background: #a64b2a;
+  color: #fff;
+}
+
+.jr-cookie-preferences:focus-visible {
+  outline: 2px solid #7e3519;
+  outline-offset: 2px;
+}
+
+@media (min-width: 922px) {
+  .site-below-footer-wrap .ast-footer-copyright {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .jr-cookie-footer {
+    margin: 0;
+  }
+}
+
+/* Header halaman kontak setelah reorder section. */
+.jr-kontak-head { padding-top: 48px; }
+.jr-kontak-head h1 { margin: 0 0 24px 0; }
