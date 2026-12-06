@@ -14,7 +14,7 @@ Komposisi mingguan tetap 5 slot: Senin Reels brand, Rabu Reels tren hook, Kamis 
 
 ## CTA
 
-Caption Instagram tidak bisa diklik. CTA memakai “link di bio” atau DM. Link di bio harus diarahkan ke `https://wa.me/6278777502532` dengan pesan singkat, atau ke `https://jatimulya-project.pages.dev/pilih-rumah-anda/` bila ingin memakai halaman web. Jangan menaruh URL aktif di caption sebagai pengganti CTA.
+Caption Instagram tidak bisa diklik. CTA memakai “link di bio” atau DM. Link di bio harus diarahkan ke `https://wa.me/6287877502532` dengan pesan singkat, atau ke `https://jatimulya-project.pages.dev/pilih-rumah-anda/` bila ingin memakai halaman web. Jangan menaruh URL aktif di caption sebagai pengganti CTA.
 
 ## Secret
 

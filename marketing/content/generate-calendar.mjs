@@ -15,7 +15,7 @@ const templates = [
     idSuffix: "senin", day: "Senin", kind: "brand", format: "reels",
     composition: "brand-reels-lot", offset: 0, hourUtc: 2,
     props: {
-      headline: "Hunian di Semarang",
+      headline: "Hunian di Tambun Selatan, Bekasi",
       subline: "Akses mudah, pilihan unit jelas. Lihat detailnya.",
       cta: "Link di bio / DM",
       palette: "sand",

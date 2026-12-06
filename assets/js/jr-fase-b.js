@@ -7,7 +7,7 @@
   "use strict";
 
   var FORM_ENDPOINT = "/api/leads";
-  var WA_NUMBER = "6278777502532";
+  var WA_NUMBER = "6287877502532";
 
   /* ---------- 2-step contact form ---------- */
   var form = document.getElementById("jr-contact-form");

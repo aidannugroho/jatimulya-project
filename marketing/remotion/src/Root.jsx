@@ -13,7 +13,7 @@ export const RemotionRoot = () => (
       component={BrandReels}
       {...reels}
       defaultProps={{
-        headline: "Hunian di Semarang",
+        headline: "Hunian di Tambun Selatan, Bekasi",
         subline: "Akses mudah, pilihan unit jelas.",
         cta: "Link di bio / DM",
         palette: "sand",

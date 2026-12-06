@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const TRENDS_RSS = "https://trends.google.com/trending/rss?geo=ID";
 const RELEVANT = [
-  "rumah", "hunian", "kpr", "properti", "cluster", "perumahan", "semarang",
+  "rumah", "hunian", "kpr", "properti", "cluster", "perumahan", "bekasi",
   "jawa tengah", "bank", "cicilan", "dp", "arsitektur", "interior", "todo",
 ];
 
